@@ -5,18 +5,18 @@ Salmonella isolates from Texas, using public data from NCBI Pathogen Detection.
 # Why this project
 I work in a CAP/CLIA clinical microbiology lab, where I identify pathogens 
 and antimicrobial resistance using PCR and Sanger sequencing. I built this 
-project to learn the computational side of the data I help generate — taking 
+project to learn the computational side of the data I help generate - taking 
 real NCBI surveillance data for Salmonella from raw download to statistical 
 findings.
 
 # Files
-- `analysis.py` — the analysis script (top-to-bottom, beginner-level, commented)
-- `isolates.csv` — the raw dataset (1,315 Salmonella isolates with AMR genotypes)
-- `requirements.txt` — packages needed to run the script
-- `gene_chi2_comparison.py` — bonus: chi-square test (2025 vs 2026) for several AMR genes
-- `top_amr_genes.png` — plot: top 10 COMPLETE AMR genes
-- `isolates_per_year.png` — plot: isolates per year
-- `tetA_by_year.png` — plot: tet(A) prevalence per year
+- `analysis.py` - the analysis script (top-to-bottom, beginner-level, commented)
+- `isolates.csv` - the raw dataset (1,315 Salmonella isolates with AMR genotypes)
+- `requirements.txt` - packages needed to run the script
+- `gene_chi2_comparison.py` - bonus: chi-square test (2025 vs 2026) for several AMR genes
+- `top_amr_genes.png` - plot: top 10 COMPLETE AMR genes
+- `isolates_per_year.png` - plot: isolates per year
+- `tetA_by_year.png` - plot: tet(A) prevalence per year
 
 # What the script does
 1. Loads the CSV into a pandas DataFrame
@@ -24,8 +24,8 @@ findings.
 3. Counts isolates per year (from the `Create date` column)
 4. Counts isolates per location (top 10)
 5. Counts the most common **COMPLETE** AMR genes (top 10)
-   — splits the `AMR genotypes` column so each gene is counted individually
-6. Filters to clinical isolates (note: this dataset has **none** —
+   - splits the `AMR genotypes` column so each gene is counted individually
+6. Filters to clinical isolates (note: this dataset has **none** -
    all isolates are `environmental/other`)
 7. Uses `groupby` to compare COMPLETE AMR gene counts between
    clinical vs non-clinical, plus a bonus comparison across isolation sources
