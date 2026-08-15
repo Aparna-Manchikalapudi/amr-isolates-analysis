@@ -9,6 +9,7 @@ downloaded from the NCBI Pathogen Detection database.
 - `isolates.csv` — the raw dataset (1,315 Salmonella isolates with AMR genotypes)
 - `requirements.txt` — packages needed to run the script
 - `gene_chi2_comparison.py` — bonus: chi-square test (2025 vs 2026) for several AMR genes
+- `gene_chi2_all.py` — bonus: chi-square test for ALL COMPLETE AMR genes with Bonferroni correction
 - `top_amr_genes.png` — plot: top 10 COMPLETE AMR genes
 - `isolates_per_year.png` — plot: isolates per year
 - `tetA_by_year.png` — plot: tet(A) prevalence per year
@@ -62,14 +63,26 @@ pip install -r requirements.txt
 python analysis.py
 ```
 
-## Bonus: multi-gene chi-square comparison
+## Bonus: chi-square comparisons
 
-Runs the 2025-vs-2026 chi-square test for several AMR genes
-(`mdsA`, `mdsB`, `tet(A)`, `floR`, `sul1`, `aadA1`, `sul2`, `tet(B)`):
+### Focused (8 genes)
+Runs the 2025-vs-2026 chi-square test for eight hand-picked AMR genes:
 
 ```bash
 python gene_chi2_comparison.py
 ```
+
+### All genes (with Bonferroni correction)
+Runs the same test for **all 75** COMPLETE AMR genes and applies the
+Bonferroni correction (0.05 / 75 = 0.000667):
+
+```bash
+python gene_chi2_all.py
+```
+
+Result: **no gene is significant after Bonferroni correction.** Five genes
+are nominally significant at p < 0.05 (`tet(A)`, `sul1`, `aadA1`,
+`aac(3)-IVa`, `aph(4)-Ia`).
 
 ## Sample results
 
@@ -86,6 +99,8 @@ python gene_chi2_comparison.py
   returns 0 and the script explains this in its output.
 - Only AMR genes marked `=COMPLETE` are counted (PARTIAL / POINT / etc. are ignored).
 - **Multiple testing:** chi-square p-values are not corrected for multiple
-  comparisons. With 8 genes, the Bonferroni threshold is 0.05/8 = 0.00625 —
-  only `aadA1` (p = 0.0055) survives; `tet(A)` (p = 0.046) and `sul1` (p = 0.047)
-  are nominally significant only. Reproduce with `gene_chi2_comparison.py`.
+  comparisons by default. Across all 75 genes, the Bonferroni threshold is
+  0.05/75 = 0.000667 and **no gene survives**; five are nominally significant
+  (`tet(A)`, `sul1`, `aadA1`, `aac(3)-IVa`, `aph(4)-Ia`). A focused set of
+  8 genes (threshold 0.00625) leaves `aadA1` significant.
+  Reproduce with `gene_chi2_all.py` / `gene_chi2_comparison.py`.
