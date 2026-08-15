@@ -39,7 +39,7 @@ findings.
     2025 and 2026 (2024 has too few isolates to include)
     
 # Key findings
-- Top COMPLETE AMR genes: `mdsA` (1313), `mdsB` (1294), `tet(A)` (268), ...
+- Top COMPLETE AMR genes: `mdsA` (1313), `mdsB` (1294), `tet(A)` (268), 'aph(3'')-Ib' (169), 'aph(6)-Id' (161), 'sul1' (138), 'floR' (138), 'aadA1' (129), 'sul2' (96), 'tetB' (82)
 - Years present: 2024 (31), 2025 (843), 2026 (441)
 - All isolates are from Texas, USA (`USA:TX`)
 - Average COMPLETE genes per isolate: ~3.4
