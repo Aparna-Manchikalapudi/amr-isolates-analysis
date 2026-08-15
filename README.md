@@ -1,7 +1,15 @@
-# NCBI AMR Isolates Analysis
+# Texas Salmonella AMR Surveillance Analysis
 
-A beginner-friendly Python (pandas) analysis of bacterial isolate metadata
-downloaded from the NCBI Pathogen Detection database.
+Exploratory analysis of antimicrobial resistance (AMR) gene patterns in 1,315
+Salmonella isolates from Texas, using public data from NCBI Pathogen Detection.
+
+## Why this project
+
+I work in a CAP/CLIA clinical microbiology lab, where I identify pathogens
+and antimicrobial resistance using PCR and Sanger sequencing. I built this
+project to learn the computational side of the data I help generate — taking
+real NCBI surveillance data for Salmonella from raw download to statistical
+findings.
 
 ## Files
 
@@ -35,6 +43,17 @@ downloaded from the NCBI Pathogen Detection database.
 10. Runs a chi-square test comparing `tet(A)` prevalence between
     2025 and 2026 (2024 has too few isolates to include)
 
+## Key findings
+
+- Top COMPLETE AMR genes: `mdsA` (1313), `mdsB` (1294), `tet(A)` (268),
+  `aph(3'')-Ib` (169), `aph(6)-Id` (161), `sul1` (138), `floR` (138),
+  `aadA1` (129), `sul2` (96), `tet(B)` (82)
+- Years present: 2024 (31), 2025 (843), 2026 (441)
+- All isolates are from Texas, USA (`USA:TX`)
+- Average COMPLETE genes per isolate: ~3.4
+- Chi-square test (tet(A), 2025 vs 2026): 19.1% → 24.0% (p = 0.046,
+  nominally significant — see the note on multiple testing below)
+
 ## Why tet(A)?
 
 - **Biologically relevant:** `tet(A)` is a tetracycline resistance gene
@@ -66,6 +85,7 @@ python analysis.py
 ## Bonus: chi-square comparisons
 
 ### Focused (8 genes)
+
 Runs the 2025-vs-2026 chi-square test for eight hand-picked AMR genes:
 
 ```bash
@@ -73,6 +93,7 @@ python gene_chi2_comparison.py
 ```
 
 ### All genes (with Bonferroni correction)
+
 Runs the same test for **all 75** COMPLETE AMR genes and applies the
 Bonferroni correction (0.05 / 75 = 0.000667):
 
@@ -83,15 +104,6 @@ python gene_chi2_all.py
 Result: **no gene is significant after Bonferroni correction.** Five genes
 are nominally significant at p < 0.05 (`tet(A)`, `sul1`, `aadA1`,
 `aac(3)-IVa`, `aph(4)-Ia`).
-
-## Sample results
-
-- Top COMPLETE AMR genes: `mdsA` (1313), `mdsB` (1294), `tet(A)` (268), ...
-- Years present: 2024 (31), 2025 (843), 2026 (441)
-- All isolates are from Texas, USA (`USA:TX`)
-- Average COMPLETE genes per isolate: ~3.4
-- Chi-square test (tet(A), 2025 vs 2026): 19.1% → 24.0% (p = 0.046,
-  nominally significant — see the note on multiple testing below)
 
 ## Notes
 
