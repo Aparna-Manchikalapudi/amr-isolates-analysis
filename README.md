@@ -55,18 +55,19 @@ findings.
   significant (p < 0.05), but **none survive** the Bonferroni correction
   (0.05/10 = 0.005)
 
-## Why tet(A)?
+## Why tet(A), sul1, and aadA1?
 
-- **Biologically relevant:** `tet(A)` is a tetracycline resistance gene
-  (a tetracycline efflux pump). Tetracyclines are widely used antibiotics
-  in food-animal production, so changes in `tet(A)` prevalence over time
-  are a meaningful surveillance question.
-- **Statistically testable:** `tet(A)` is present in ~19% of 2025 isolates
-  and ~24% of 2026 isolates — common enough to count, rare enough to change.
-- **Genes like `mdsA` were skipped on purpose:** `mdsA` is carried by
-  ~100% of isolates in every year, so there is no variation for a
-  chi-square test to detect. A gene with no variation produces no
-  informative answer, regardless of sample size.
+- **Three clinically relevant resistance classes:** `tet(A)` → tetracyclines,
+  `sul1` → sulfonamides, `aadA1` → aminoglycosides (streptomycin/spectinomycin) —
+  all antibiotics widely used in food-animal production.
+- **Statistically testable:** each is common enough to count but rare enough
+  to change (e.g. `tet(A)` rose ~19% → 24% from 2025 to 2026).
+- **Ubiquitous genes like `mdsA` were skipped on purpose:** `mdsA` is carried
+  by ~100% of isolates every year, so there is no variation for a chi-square
+  test to detect — no variation means no informative answer.
+- `tet(A)` was the pre-specified primary hypothesis; `sul1` and `aadA1` were
+  added because the top-10 comparison showed they were the other two
+  nominally-significant genes.
 
 ## Plots
 
