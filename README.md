@@ -19,7 +19,7 @@ findings.
 - `gene_chi2_comparison.py` — bonus: chi-square test (2025 vs 2026) for the top 10 AMR genes with Bonferroni correction
 - `top_amr_genes.png` — plot: top 10 COMPLETE AMR genes
 - `isolates_per_year.png` — plot: isolates per year
-- `tetA_by_year.png` — plot: tet(A) prevalence per year
+- `amr_genes_by_year.png` — plot: tet(A), sul1, aadA1 prevalence per year
 
 ## What the script does
 
@@ -38,9 +38,9 @@ findings.
 9. Creates and saves three plots (PNG, dpi=150):
    - top 10 COMPLETE AMR genes
    - isolates per year
-   - percentage of isolates carrying `tet(A)` per year
-10. Runs a chi-square test comparing `tet(A)` prevalence between
-    2025 and 2026 (2024 has too few isolates to include)
+   - percentage of isolates carrying `tet(A)`, `sul1`, `aadA1` per year
+10. Runs chi-square tests comparing `tet(A)`, `sul1`, and `aadA1`
+    prevalence between 2025 and 2026 (2024 has too few isolates to include)
 
 ## Key findings
 
@@ -74,7 +74,7 @@ findings.
 
 ![Isolates per year](isolates_per_year.png)
 
-![tet(A) prevalence per year](tetA_by_year.png)
+![AMR gene prevalence per year](amr_genes_by_year.png)
 
 ## How to run
 

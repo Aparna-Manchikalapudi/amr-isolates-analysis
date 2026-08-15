@@ -242,30 +242,41 @@ plt.close()
 print("Saved isolates_per_year.png")
 print()
 
-# (c) Percentage of isolates carrying tet(A) per year.
-#     First make a True/False column: does this isolate's list contain "tet(A)"?
+# (c) Percentage of isolates carrying the three nominally-significant
+#     genes (tet(A), sul1, aadA1) per year, as a grouped bar chart.
+#     First make a True/False column for each gene.
 df["has_tetA"] = df["gene_list"].apply(lambda genes: "tet(A)" in genes)
+df["has_sul1"] = df["gene_list"].apply(lambda genes: "sul1" in genes)
+df["has_aadA1"] = df["gene_list"].apply(lambda genes: "aadA1" in genes)
 
-tetA_pct = df.groupby("year")["has_tetA"].mean() * 100
+gene_pct = pd.DataFrame({
+    "tet(A)": df.groupby("year")["has_tetA"].mean() * 100,
+    "sul1": df.groupby("year")["has_sul1"].mean() * 100,
+    "aadA1": df.groupby("year")["has_aadA1"].mean() * 100,
+})
 
-plt.figure(figsize=(6, 4))
-tetA_pct.plot(kind="bar", color="indianred")
+print("Percentage of isolates carrying each gene per year:")
+print(gene_pct.round(1))
+print()
+
+gene_pct.plot(kind="bar", figsize=(7, 5))
 plt.xlabel("Year")
-plt.ylabel("Percentage carrying tet(A)")
-plt.title("tet(A) prevalence per year")
+plt.ylabel("Percentage of isolates carrying the gene")
+plt.title("AMR gene prevalence per year (COMPLETE)")
 plt.xticks(rotation=0)
 plt.tight_layout()
-plt.savefig("tetA_by_year.png", dpi=150)
+plt.savefig("amr_genes_by_year.png", dpi=150)
 plt.close()
-print("Saved tetA_by_year.png")
+print("Saved amr_genes_by_year.png")
 print()
 
 # -------------------------------------------------------------------
-# 4. Chi-square test: does tet(A) prevalence differ between 2025 and 2026?
+# 4. Chi-square tests: does prevalence differ between 2025 and 2026
+#    for the three nominally-significant genes (tet(A), sul1, aadA1)?
 #    (2024 is excluded because it has very few isolates.)
 # -------------------------------------------------------------------
 print("=" * 70)
-print("4. CHI-SQUARE TEST - tet(A) prevalence: 2025 vs 2026")
+print("4. CHI-SQUARE TESTS - prevalence 2025 vs 2026 (tet(A), sul1, aadA1)")
 print("=" * 70)
 
 from scipy.stats import chi2_contingency
@@ -273,19 +284,14 @@ from scipy.stats import chi2_contingency
 # Keep only the 2025 and 2026 isolates
 sub = df[df["year"].isin([2025, 2026])]
 
-# Build the 2x2 table: rows = year, columns = has_tetA (True/False)
-table = pd.crosstab(sub["year"], sub["has_tetA"])
-print("Contingency table:")
-print(table)
-print()
-
-chi2, p, dof, expected = chi2_contingency(table)
-print("Chi-square statistic:", round(chi2, 3))
-print("p-value:", p)
-print("Degrees of freedom:", dof)
-print()
-if p < 0.05:
-    print("Conclusion: SIGNIFICANT - tet(A) prevalence differs between 2025 and 2026 (p < 0.05).")
-else:
-    print("Conclusion: NOT significant - tet(A) prevalence does not differ between 2025 and 2026 (p >= 0.05).")
+# Run the same 2x2 chi-square test for each of the three genes
+for gene_name, col in [("tet(A)", "has_tetA"), ("sul1", "has_sul1"), ("aadA1", "has_aadA1")]:
+    table = pd.crosstab(sub["year"], sub[col])
+    chi2, p, dof, expected = chi2_contingency(table)
+    print(f"{gene_name}: chi2 = {round(chi2, 3)}, p = {round(p, 4)}, dof = {dof}")
+    if p < 0.05:
+        print(f"  Conclusion: SIGNIFICANT - {gene_name} prevalence differs between 2025 and 2026 (p < 0.05).")
+    else:
+        print(f"  Conclusion: NOT significant - {gene_name} prevalence does not differ (p >= 0.05).")
+    print()
 
