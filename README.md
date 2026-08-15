@@ -33,6 +33,19 @@ downloaded from the NCBI Pathogen Detection database.
 10. Runs a chi-square test comparing `tet(A)` prevalence between
     2025 and 2026 (2024 has too few isolates to include)
 
+## Why tet(A)?
+
+- **Biologically relevant:** `tet(A)` is a tetracycline resistance gene
+  (a tetracycline efflux pump). Tetracyclines are widely used antibiotics
+  in food-animal production, so changes in `tet(A)` prevalence over time
+  are a meaningful surveillance question.
+- **Statistically testable:** `tet(A)` is present in ~19% of 2025 isolates
+  and ~24% of 2026 isolates — common enough to count, rare enough to change.
+- **Genes like `mdsA` were skipped on purpose:** `mdsA` is carried by
+  ~100% of isolates in every year, so there is no variation for a
+  chi-square test to detect. A gene with no variation produces no
+  informative answer, regardless of sample size.
+
 ## Plots
 
 ![Top 10 COMPLETE AMR genes](top_amr_genes.png)
