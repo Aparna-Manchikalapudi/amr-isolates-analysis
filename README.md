@@ -1,10 +1,15 @@
-# NCBI AMR Isolates Analysis
+# Texas Salmonella AMR Surveillance Analysis 
+Exploratory analysis of antimicrobial resistance (AMR) gene patterns in 1,315 
+Salmonella isolates from Texas, using public data from NCBI Pathogen Detection.
 
-A beginner-friendly Python (pandas) analysis of bacterial isolate metadata
-downloaded from the NCBI Pathogen Detection database.
+# Why this project
+I work in a CAP/CLIA clinical microbiology lab, where I identify pathogens 
+and antimicrobial resistance using PCR and Sanger sequencing. I built this 
+project to learn the computational side of the data I help generate — taking 
+real NCBI surveillance data for Salmonella from raw download to statistical 
+findings.
 
-## Files
-
+# Files
 - `analysis.py` — the analysis script (top-to-bottom, beginner-level, commented)
 - `isolates.csv` — the raw dataset (1,315 Salmonella isolates with AMR genotypes)
 - `requirements.txt` — packages needed to run the script
@@ -13,8 +18,7 @@ downloaded from the NCBI Pathogen Detection database.
 - `isolates_per_year.png` — plot: isolates per year
 - `tetA_by_year.png` — plot: tet(A) prevalence per year
 
-## What the script does
-
+# What the script does
 1. Loads the CSV into a pandas DataFrame
 2. Prints the first 5 rows, dataset shape, and column info
 3. Counts isolates per year (from the `Create date` column)
@@ -33,9 +37,16 @@ downloaded from the NCBI Pathogen Detection database.
    - percentage of isolates carrying `tet(A)` per year
 10. Runs a chi-square test comparing `tet(A)` prevalence between
     2025 and 2026 (2024 has too few isolates to include)
-
-## Why tet(A)?
-
+    
+# Key findings
+- Top COMPLETE AMR genes: `mdsA` (1313), `mdsB` (1294), `tet(A)` (268), ...
+- Years present: 2024 (31), 2025 (843), 2026 (441)
+- All isolates are from Texas, USA (`USA:TX`)
+- Average COMPLETE genes per isolate: ~3.4
+- Chi-square test (tet(A), 2025 vs 2026): 19.1% → 24.0% (p = 0.046,
+  nominally significant — see the note on multiple testing below)
+  
+# Why tet(A)?
 - **Biologically relevant:** `tet(A)` is a tetracycline resistance gene
   (a tetracycline efflux pump). Tetracyclines are widely used antibiotics
   in food-animal production, so changes in `tet(A)` prevalence over time
@@ -47,7 +58,7 @@ downloaded from the NCBI Pathogen Detection database.
   chi-square test to detect. A gene with no variation produces no
   informative answer, regardless of sample size.
 
-## Plots
+# Plots
 
 ![Top 10 COMPLETE AMR genes](top_amr_genes.png)
 
@@ -55,14 +66,14 @@ downloaded from the NCBI Pathogen Detection database.
 
 ![tet(A) prevalence per year](tetA_by_year.png)
 
-## How to run
+# How to run
 
 ```bash
 pip install -r requirements.txt
 python analysis.py
 ```
 
-## Bonus: multi-gene chi-square comparison
+# Bonus: multi-gene chi-square comparison
 
 Runs the 2025-vs-2026 chi-square test for several AMR genes
 (`mdsA`, `mdsB`, `tet(A)`, `floR`, `sul1`, `aadA1`, `sul2`, `tet(B)`):
@@ -71,14 +82,6 @@ Runs the 2025-vs-2026 chi-square test for several AMR genes
 python gene_chi2_comparison.py
 ```
 
-## Sample results
-
-- Top COMPLETE AMR genes: `mdsA` (1313), `mdsB` (1294), `tet(A)` (268), ...
-- Years present: 2024 (31), 2025 (843), 2026 (441)
-- All isolates are from Texas, USA (`USA:TX`)
-- Average COMPLETE genes per isolate: ~3.4
-- Chi-square test (tet(A), 2025 vs 2026): 19.1% → 24.0% (p = 0.046,
-  nominally significant — see the note on multiple testing below)
 
 ## Notes
 
