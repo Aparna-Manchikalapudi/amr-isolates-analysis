@@ -8,6 +8,7 @@ downloaded from the NCBI Pathogen Detection database.
 - `analysis.py` — the analysis script (top-to-bottom, beginner-level, commented)
 - `isolates.csv` — the raw dataset (1,315 Salmonella isolates with AMR genotypes)
 - `requirements.txt` — packages needed to run the script
+- `gene_chi2_comparison.py` — bonus: chi-square test (2025 vs 2026) for several AMR genes
 - `top_amr_genes.png` — plot: top 10 COMPLETE AMR genes
 - `isolates_per_year.png` — plot: isolates per year
 - `tetA_by_year.png` — plot: tet(A) prevalence per year
@@ -61,16 +62,30 @@ pip install -r requirements.txt
 python analysis.py
 ```
 
+## Bonus: multi-gene chi-square comparison
+
+Runs the 2025-vs-2026 chi-square test for several AMR genes
+(`mdsA`, `mdsB`, `tet(A)`, `floR`, `sul1`, `aadA1`, `sul2`, `tet(B)`):
+
+```bash
+python gene_chi2_comparison.py
+```
+
 ## Sample results
 
 - Top COMPLETE AMR genes: `mdsA` (1313), `mdsB` (1294), `tet(A)` (268), ...
 - Years present: 2024 (31), 2025 (843), 2026 (441)
 - All isolates are from Texas, USA (`USA:TX`)
 - Average COMPLETE genes per isolate: ~3.4
-- Chi-square test (tet(A), 2025 vs 2026): p = 0.046 → **significant** (p < 0.05)
+- Chi-square test (tet(A), 2025 vs 2026): 19.1% → 24.0% (p = 0.046,
+  nominally significant — see the note on multiple testing below)
 
 ## Notes
 
 - The dataset contains no clinical isolates — the clinical filter correctly
   returns 0 and the script explains this in its output.
 - Only AMR genes marked `=COMPLETE` are counted (PARTIAL / POINT / etc. are ignored).
+- **Multiple testing:** chi-square p-values are not corrected for multiple
+  comparisons. With 8 genes, the Bonferroni threshold is 0.05/8 = 0.00625 —
+  only `aadA1` (p = 0.0055) survives; `tet(A)` (p = 0.046) and `sul1` (p = 0.047)
+  are nominally significant only. Reproduce with `gene_chi2_comparison.py`.
