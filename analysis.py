@@ -151,3 +151,141 @@ print(source_comparison[top_genes2])
 print()
 
 print("Analysis complete.")
+
+
+# ===================================================================
+# NEW SECTION - plots and a chi-square test (appended)
+# ===================================================================
+
+# First, print the REAL column names from the CSV so nothing is guessed.
+print("=" * 70)
+print("REAL COLUMN NAMES (from the CSV)")
+print("=" * 70)
+print(df.columns.tolist())
+print()
+
+# -------------------------------------------------------------------
+# 1. Extract the year from the date column.
+#    The only date column is "Create date" (e.g. "2024-10-08T17:59:57Z").
+#    (An earlier step already made a "year" column; we re-create it here
+#     so this new section works even on its own.)
+# -------------------------------------------------------------------
+print("=" * 70)
+print("1. ISOLATES PER YEAR")
+print("=" * 70)
+df["year"] = pd.to_datetime(df["Create date"], errors="coerce").dt.year
+print(df["year"].value_counts().sort_index())
+print()
+
+# -------------------------------------------------------------------
+# 2. Parse "AMR genotypes" into a list per isolate.
+#    Each cell holds several "gene=SUFFIX" parts separated by commas.
+#    We keep only the parts ending in "=COMPLETE", strip the suffix,
+#    and store the gene names as a list in the "gene_list" column.
+#    "n_genes" is the length (count) of each isolate's list.
+# -------------------------------------------------------------------
+print("=" * 70)
+print("2. GENE LIST AND GENE COUNT PER ISOLATE")
+print("=" * 70)
+
+gene_lists = []
+for cell in df["AMR genotypes"]:
+    keep = []
+    for gene in cell.split(","):
+        gene = gene.strip()
+        if gene.endswith("=COMPLETE"):
+            keep.append(gene.split("=")[0])
+    gene_lists.append(keep)
+
+df["gene_list"] = gene_lists
+df["n_genes"] = df["gene_list"].apply(len)
+
+print(df[["AMR genotypes", "gene_list", "n_genes"]].head())
+print()
+print("Average COMPLETE genes per isolate:", round(df["n_genes"].mean(), 2))
+print()
+
+# -------------------------------------------------------------------
+# 3. Make three plots and save each one as a PNG file.
+#    We use matplotlib with the "Agg" backend so no window is needed.
+# -------------------------------------------------------------------
+import matplotlib
+matplotlib.use("Agg")   # "Agg" lets us save images without a screen
+import matplotlib.pyplot as plt
+
+# (a) Top 10 COMPLETE genes across all isolates -> horizontal bar chart
+all_genes = [g for genes in df["gene_list"] for g in genes]
+top10 = pd.Series(all_genes).value_counts().head(10)
+
+plt.figure(figsize=(8, 5))
+top10.sort_values().plot(kind="barh", color="steelblue")
+plt.xlabel("Number of isolates")
+plt.title("Top 10 COMPLETE AMR genes (all isolates)")
+plt.tight_layout()
+plt.savefig("top_amr_genes.png", dpi=150)
+plt.close()
+print("Saved top_amr_genes.png")
+print()
+
+# (b) Isolates per year -> vertical bar chart
+year_counts = df["year"].value_counts().sort_index()
+
+plt.figure(figsize=(6, 4))
+year_counts.plot(kind="bar", color="seagreen")
+plt.xlabel("Year")
+plt.ylabel("Number of isolates")
+plt.title("Isolates per year")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.savefig("isolates_per_year.png", dpi=150)
+plt.close()
+print("Saved isolates_per_year.png")
+print()
+
+# (c) Percentage of isolates carrying tet(A) per year.
+#     First make a True/False column: does this isolate's list contain "tet(A)"?
+df["has_tetA"] = df["gene_list"].apply(lambda genes: "tet(A)" in genes)
+
+tetA_pct = df.groupby("year")["has_tetA"].mean() * 100
+
+plt.figure(figsize=(6, 4))
+tetA_pct.plot(kind="bar", color="indianred")
+plt.xlabel("Year")
+plt.ylabel("Percentage carrying tet(A)")
+plt.title("tet(A) prevalence per year")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.savefig("tetA_by_year.png", dpi=150)
+plt.close()
+print("Saved tetA_by_year.png")
+print()
+
+# -------------------------------------------------------------------
+# 4. Chi-square test: does tet(A) prevalence differ between 2025 and 2026?
+#    (2024 is excluded because it has very few isolates.)
+# -------------------------------------------------------------------
+print("=" * 70)
+print("4. CHI-SQUARE TEST - tet(A) prevalence: 2025 vs 2026")
+print("=" * 70)
+
+from scipy.stats import chi2_contingency
+
+# Keep only the 2025 and 2026 isolates
+sub = df[df["year"].isin([2025, 2026])]
+
+# Build the 2x2 table: rows = year, columns = has_tetA (True/False)
+table = pd.crosstab(sub["year"], sub["has_tetA"])
+print("Contingency table:")
+print(table)
+print()
+
+chi2, p, dof, expected = chi2_contingency(table)
+print("Chi-square statistic:", round(chi2, 3))
+print("p-value:", p)
+print("Degrees of freedom:", dof)
+print()
+if p < 0.05:
+    print("Conclusion: SIGNIFICANT - tet(A) prevalence differs between 2025 and 2026 (p < 0.05).")
+else:
+    print("Conclusion: NOT significant - tet(A) prevalence does not differ between 2025 and 2026 (p >= 0.05).")
+
