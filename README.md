@@ -50,8 +50,10 @@ findings.
 - Years present: 2024 (31), 2025 (843), 2026 (441)
 - All isolates are from Texas, USA (`USA:TX`)
 - Average COMPLETE genes per isolate: ~3.4
-- Chi-square test (tet(A), 2025 vs 2026): 19.1% → 24.0% (p = 0.046,
-  nominally significant — see the note on multiple testing below)
+- Chi-square test (2025 vs 2026, top 10 genes): `tet(A)` (19.1% → 24.0%),
+  `sul1` (9.4% → 13.2%) and `aadA1` (8.3% → 13.4%) were nominally
+  significant (p < 0.05), but **none survive** the Bonferroni correction
+  (0.05/10 = 0.005)
 
 ## Why tet(A)?
 
